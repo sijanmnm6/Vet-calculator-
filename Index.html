@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAT Calculator - Golden Mountain Global Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-width: 550px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .calculator-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff9a00, #ff6b00);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 5px;
+        }
+
+        .logo-line1 {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-line2 {
+            font-size: 12px;
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        .logo-line3 {
+            font-size: 10px;
+            line-height: 1;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .company-info h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .company-info p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .calculator-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .calculator-body {
+            padding: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #0f4c75;
+            font-size: 14px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+
+        .input-field:focus {
+            border-color: #3282b8;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(50, 130, 184, 0.2);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3282b8;
+        }
+
+        .input-with-icon input {
+            padding-left: 45px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff9a00 0%, #ff6b00 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+            margin-top: 10px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        .results-container {
+            margin-top: 30px;
+            background: #f8fbff;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #e1f0ff;
+        }
+
+        .result-title {
+            text-align: center;
+            color: #0f4c75;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #d0e5ff;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: #0f4c75;
+        }
+
+        .total-row {
+            background: #e3f2fd;
+            margin: 0 -20px -20px -20px;
+            padding: 20px;
+            border-radius: 0 0 15px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f4c75;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .contact-info a {
+            color: #3282b8;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .calculation-breakdown {
+            margin-top: 25px;
+            background: #fff9e6;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #ff9a00;
+        }
+
+        .breakdown-title {
+            font-weight: 700;
+            color: #b85c00;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .calculator-container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .calculator-body {
+                padding: 20px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .company-info h1 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-line1">Golden Mountain</div>
+                    <div class="logo-line2">Global Trading</div>
+                    <div class="logo-line3">L.L.C</div>
+                </div>
+                <div class="company-info">
+                    <h1>GOLDEN MOUNTAIN GLOBAL TRADING L.L.C</h1>
+                    <p>Office 3, Nasser Lootah Airport Building, Dubai International Airport, Dubai, UAE</p>
+                </div>
+            </div>
+            <div class="calculator-title">VAT CALCULATOR</div>
+        </div>
+        
+        <div class="calculator-body">
+            <div class="input-group">
+                <label for="unitPrice"><i class="fas fa-tag"></i> Unit Price (Without VAT)</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                    <input type="number" id="unitPrice" class="input-field" placeholder="0.00" min="0" step="0.01" value="10.00">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="quantity"><i class="fas fa-cubes"></i> Quantity</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-hashtag"></i>
+                    <input type="number" id="quantity" class="input-field" placeholder="0" min="1" value="10">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="vatRate"><i class="fas fa-percentage"></i> VAT Rate (%)</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-percent"></i>
+                    <input type="number" id="vatRate" class="input-field" placeholder="5" min="0" max="100" step="0.01" value="5">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" id="calculateBtn">
+                <i class="fas fa-calculator"></i> Calculate VAT
+            </button>
+            
+            <div class="results-container">
+                <div class="result-title">Calculation Results</div>
+                
+                <div class="result-item">
+                    <span class="result-label">VAT Amount Per Unit:</span>
+                    <span class="result-value" id="vatPerUnit">0.50 AED</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Each Unit Price With VAT:</span>
+                    <span class="result-value" id="unitWithVat">10.50 AED</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Total Unit Price (Without VAT):</span>
+                    <span class="result-value" id="totalWithoutVat">100.00 AED</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Total VAT Amount:</span>
+                    <span class="result-value" id="totalVat">5.00 AED</span>
+                </div>
+                
+                <div class="total-row">
+                    <span>FINAL TOTAL COST:</span>
+                    <span id="finalTotal">105.00 AED</span>
+                </div>
+            </div>
+            
+            <div class="calculation-breakdown">
+                <div class="breakdown-title">Calculation Breakdown</div>
+                <div class="breakdown-item">
+                    <span>Unit Price × Quantity:</span>
+                    <span id="breakdownUnitTotal">10.00 × 10 = 100.00 AED</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>VAT Amount (5%):</span>
+                    <span id="breakdownVatTotal">100.00 × 0.05 = 5.00 AED</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Final Total:</span>
+                    <span id="breakdownFinalTotal">100.00 + 5.00 = 105.00 AED</span>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <p>Email: <a href="mailto:info@uaegmglobal.com">info@uaegmglobal.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculateBtn');
+            const unitPriceInput = document.getElementById('unitPrice');
+            const quantityInput = document.getElementById('quantity');
+            const vatRateInput = document.getElementById('vatRate');
+            
+            const vatPerUnitElement = document.getElementById('vatPerUnit');
+            const unitWithVatElement = document.getElementById('unitWithVat');
+            const totalWithoutVatElement = document.getElementById('totalWithoutVat');
+            const totalVatElement = document.getElementById('totalVat');
+            const finalTotalElement = document.getElementById('finalTotal');
+            
+            const breakdownUnitTotal = document.getElementById('breakdownUnitTotal');
+            const breakdownVatTotal = document.getElementById('breakdownVatTotal');
+            const breakdownFinalTotal = document.getElementById('breakdownFinalTotal');
+            
+            function calculateVAT() {
+                const unitPrice = parseFloat(unitPriceInput.value) || 0;
+                const quantity = parseInt(quantityInput.value) || 0;
+                const vatRate = parseFloat(vatRateInput.value) || 0;
+                
+                const vatPerUnit = unitPrice * (vatRate / 100);
+                const unitWithVat = unitPrice + vatPerUnit;
+                const totalWithoutVat = unitPrice * quantity;
+                const totalVat = vatPerUnit * quantity;
+                const finalTotal = totalWithoutVat + totalVat;
+                
+                // Update the UI with calculated values
+                vatPerUnitElement.textContent = vatPerUnit.toFixed(2) + ' AED';
+                unitWithVatElement.textContent = unitWithVat.toFixed(2) + ' AED';
+                totalWithoutVatElement.textContent = totalWithoutVat.toFixed(2) + ' AED';
+                totalVatElement.textContent = totalVat.toFixed(2) + ' AED';
+                finalTotalElement.textContent = finalTotal.toFixed(2) + ' AED';
+                
+                // Update breakdown section
+                breakdownUnitTotal.textContent = `${unitPrice.toFixed(2)} × ${quantity} = ${totalWithoutVat.toFixed(2)} AED`;
+                breakdownVatTotal.textContent = `${totalWithoutVat.toFixed(2)} × ${(vatRate/100).toFixed(2)} = ${totalVat.toFixed(2)} AED`;
+                breakdownFinalTotal.textContent = `${totalWithoutVat.toFixed(2)} + ${totalVat.toFixed(2)} = ${finalTotal.toFixed(2)} AED`;
+            }
+            
+            // Calculate on button click
+            calculateBtn.addEventListener('click', calculateVAT);
+            
+            // Calculate when inputs change
+            unitPriceInput.addEventListener('input', calculateVAT);
+            quantityInput.addEventListener('input', calculateVAT);
+            vatRateInput.addEventListener('input', calculateVAT);
+            
+            // Initial calculation
+            calculateVAT();
+        });
+    </script>
+</body>
+</html>
